@@ -29,6 +29,33 @@ void BLEManager::sendKeyboardReport(const uint8_t *keys, uint8_t modifiers) {
   _bleCombo->sendReport(&report);
 }
 
+void BLEManager::sendMouseReport(uint8_t buttons, int8_t x, int8_t y,
+                                 int8_t wheel) {
+  if (!isConnected())
+    return;
+
+  // Sync button state (press/release only send a report when the state
+  // actually changes inside BleCombo).
+  if (buttons & 0x01)
+    _bleCombo->press(MOUSE_LEFT);
+  else
+    _bleCombo->release(MOUSE_LEFT);
+
+  if (buttons & 0x02)
+    _bleCombo->press(MOUSE_RIGHT);
+  else
+    _bleCombo->release(MOUSE_RIGHT);
+
+  if (buttons & 0x04)
+    _bleCombo->press(MOUSE_MIDDLE);
+  else
+    _bleCombo->release(MOUSE_MIDDLE);
+
+  // Forward relative movement and wheel (buttons carried via _buttons state).
+  if (x != 0 || y != 0 || wheel != 0)
+    _bleCombo->move(x, y, wheel);
+}
+
 void BLEManager::setUniqueMac(uint8_t slot) {
   uint8_t mac[6];
   esp_read_mac(mac, ESP_MAC_WIFI_STA);

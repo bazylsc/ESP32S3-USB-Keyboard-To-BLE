@@ -13,6 +13,9 @@
 /** @brief Callback type for keyboard reports. */
 typedef void (*KeyboardReportCallback)(const uint8_t *data, size_t length);
 
+/** @brief Callback type for mouse reports. */
+typedef void (*MouseReportCallback)(const uint8_t *data, size_t length);
+
 class USBManager {
 public:
   /**
@@ -26,8 +29,12 @@ public:
     _keyboardCb = cb;
   }
 
+  /** @brief Sets the callback for incoming mouse reports. */
+  static void setMouseCallback(MouseReportCallback cb) { _mouseCb = cb; }
+
 private:
   static KeyboardReportCallback _keyboardCb;
+  static MouseReportCallback _mouseCb;
 
   static void usb_lib_task(void *arg);
   static void hid_host_task(void *pvParameters);

@@ -5,6 +5,7 @@
 uint8_t Bridge::_currentSlot = 0;
 BLEManager Bridge::_bleManager;
 Preferences Bridge::_preferences;
+bool Bridge::_wasConnected = false;
 
 void Bridge::begin() {
   // 1. Load saved slot
@@ -26,14 +27,33 @@ void Bridge::begin() {
 
   // 4. Init USB
   USBManager::setKeyboardCallback(onKeyboardReport);
+  USBManager::setMouseCallback(onMouseReport);
   USBManager::begin();
 }
 
 void Bridge::loop() {
+  bool connected = _bleManager.isConnected();
+
+  // Persist the current bonds to this slot's backup namespace a short while
+  // after a connection is established. This must be delayed so NimBLE has
+  // already written the freshly negotiated pairing keys to NVS. Without this
+  // backup, a plain reset would wipe the keys and the host would fall into a
+  // connect/disconnect loop (encryption fails on reconnect).
+  static unsigned long connectedSince = 0;
+  static bool bondsBackedUp = false;
+  if (connected && !_wasConnected) {
+    connectedSince = millis();
+    bondsBackedUp = false;
+  }
+  if (connected && !bondsBackedUp && millis() - connectedSince > 3000) {
+    NVSUtils::saveSlotBonds(_currentSlot);
+    bondsBackedUp = true;
+  }
+  _wasConnected = connected;
+
   static unsigned long lastStatus = 0;
   if (millis() - lastStatus > 5000) {
     lastStatus = millis();
-    bool connected = _bleManager.isConnected();
     Serial.printf("[Status] Slot %d | BLE: %s\n", _currentSlot + 1,
                   connected ? "CONNECTED" : "waiting for pairing...");
   }
@@ -105,6 +125,23 @@ void Bridge::onKeyboardReport(const uint8_t *data, size_t length) {
 
   // Forward to BLE
   _bleManager.sendKeyboardReport(kb_report->key, kb_report->modifier.val);
+}
+
+void Bridge::onMouseReport(const uint8_t *data, size_t length) {
+  // USB boot mouse report layout:
+  //   byte 0: buttons (bit0=left, bit1=right, bit2=middle)
+  //   byte 1: X displacement (signed)
+  //   byte 2: Y displacement (signed)
+  //   byte 3: wheel (signed, optional)
+  if (length < 3)
+    return;
+
+  uint8_t buttons = data[0];
+  int8_t x = (int8_t)data[1];
+  int8_t y = (int8_t)data[2];
+  int8_t wheel = (length >= 4) ? (int8_t)data[3] : 0;
+
+  _bleManager.sendMouseReport(buttons, x, y, wheel);
 }
 
 bool Bridge::checkDeviceSwitchCombo(const uint8_t *keys) {

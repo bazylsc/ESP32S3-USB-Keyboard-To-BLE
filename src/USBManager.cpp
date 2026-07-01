@@ -2,6 +2,7 @@
 #include <hid_usage_keyboard.h>
 
 KeyboardReportCallback USBManager::_keyboardCb = nullptr;
+MouseReportCallback USBManager::_mouseCb = nullptr;
 
 static QueueHandle_t hid_host_event_queue;
 
@@ -143,6 +144,10 @@ void USBManager::hid_host_interface_callback(
         if (HID_PROTOCOL_KEYBOARD == dev_params.proto) {
           if (_keyboardCb) {
             _keyboardCb(data, data_length);
+          }
+        } else if (HID_PROTOCOL_MOUSE == dev_params.proto) {
+          if (_mouseCb) {
+            _mouseCb(data, data_length);
           }
         }
       }

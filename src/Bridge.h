@@ -36,9 +36,13 @@ private:
   static uint8_t _currentSlot;
   static BLEManager _bleManager;
   static Preferences _preferences;
+  static bool _wasConnected;
 
   /** @brief Callback for processing USB keyboard reports. */
   static void onKeyboardReport(const uint8_t *data, size_t length);
+
+  /** @brief Callback for processing USB mouse reports. */
+  static void onMouseReport(const uint8_t *data, size_t length);
 
   /** @brief Checks if the current keyboard input matches the device switch
    * combo. */

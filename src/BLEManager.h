@@ -33,6 +33,15 @@ public:
    */
   void sendKeyboardReport(const uint8_t *keys, uint8_t modifiers);
 
+  /**
+   * @brief Sends a mouse report (buttons, relative movement and wheel).
+   * @param buttons Button bitmask (bit0=left, bit1=right, bit2=middle).
+   * @param x Relative X movement.
+   * @param y Relative Y movement.
+   * @param wheel Relative wheel movement.
+   */
+  void sendMouseReport(uint8_t buttons, int8_t x, int8_t y, int8_t wheel);
+
 private:
   BleCombo *_bleCombo;
 
