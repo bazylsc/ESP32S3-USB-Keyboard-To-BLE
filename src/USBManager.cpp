@@ -1,4 +1,5 @@
 #include "USBManager.h"
+#include "Config.h"
 #include <hid_usage_keyboard.h>
 
 KeyboardReportCallback USBManager::_keyboardCb = nullptr;
@@ -15,16 +16,20 @@ typedef struct {
 static const char *hid_proto_name_str[] = {"NONE", "KEYBOARD", "MOUSE"};
 
 void USBManager::begin() {
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
   Serial.println("[USB] Installing USB Host library...");
+#endif
   BaseType_t task_created =
       xTaskCreatePinnedToCore(usb_lib_task, "usb_events", 4096,
                               xTaskGetCurrentTaskHandle(), 2, NULL, 0);
   assert(task_created == pdTRUE);
 
   ulTaskNotifyTake(false, 1000);
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
   Serial.println("[USB] USB Host library ready");
 
   Serial.println("[USB] Installing HID driver...");
+#endif
   const hid_host_driver_config_t hid_host_driver_config = {
       .create_background_task = true,
       .task_priority = 5,
@@ -36,7 +41,9 @@ void USBManager::begin() {
 
   task_created = xTaskCreate(&hid_host_task, "hid_task", 4096, NULL, 2, NULL);
   assert(task_created == pdTRUE);
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
   Serial.println("[USB] HID driver ready");
+#endif
 }
 
 void USBManager::usb_lib_task(void *arg) {
@@ -92,17 +99,23 @@ void USBManager::hid_host_device_event(
 
   switch (event) {
   case HID_HOST_DRIVER_EVENT_CONNECTED:
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
     Serial.printf("[USB] %s connected!\n",
                   hid_proto_name_str[dev_params.proto]);
+#endif
 
     // Skip NONE protocol devices to save hardware channels (max 8 on ESP32-S3)
     if (dev_params.proto == HID_PROTOCOL_NONE) {
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
       Serial.println("[USB] Skipping NONE protocol device to save channels");
+#endif
       break;
     }
 
     if (hid_host_device_open(hid_device_handle, &dev_config) != ESP_OK) {
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
       Serial.println("[USB] Failed to open HID device");
+#endif
       break;
     }
 
@@ -115,7 +128,9 @@ void USBManager::hid_host_device_event(
     }
 
     if (hid_host_device_start(hid_device_handle) != ESP_OK) {
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
       Serial.println("[USB] Failed to start HID device");
+#endif
     }
     break;
 
@@ -155,14 +170,18 @@ void USBManager::hid_host_interface_callback(
     break;
 
   case HID_HOST_INTERFACE_EVENT_DISCONNECTED:
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
     Serial.printf("[USB] %s disconnected\n",
                   hid_proto_name_str[dev_params.proto]);
+#endif
     hid_host_device_close(hid_device_handle);
     break;
 
   case HID_HOST_INTERFACE_EVENT_TRANSFER_ERROR:
+#if ENABLE_DEBUG_LOGS && DEBUG_USB_EVENTS
     Serial.printf("[USB] %s transfer error\n",
                   hid_proto_name_str[dev_params.proto]);
+#endif
     break;
 
   default:

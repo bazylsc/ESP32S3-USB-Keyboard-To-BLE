@@ -1,4 +1,5 @@
 #include "NVSUtils.h"
+#include "Config.h"
 #include <Arduino.h>
 #include <nvs.h>
 #include <nvs_flash.h>
@@ -125,15 +126,19 @@ void NVSUtils::copyNamespace(const char *src_ns, const char *dst_ns) {
 void NVSUtils::loadSlotBonds(uint8_t slot) {
   char slot_ns[16];
   snprintf(slot_ns, sizeof(slot_ns), "ble_bond_%d", slot);
+#if ENABLE_DEBUG_LOGS && DEBUG_NVS_OPERATIONS
   Serial.printf("[System] Loading BLE bonds for slot %d from '%s'...\n",
                 slot + 1, slot_ns);
+#endif
   copyNamespace(slot_ns, "nimble_bond");
 }
 
 void NVSUtils::saveSlotBonds(uint8_t slot) {
   char slot_ns[16];
   snprintf(slot_ns, sizeof(slot_ns), "ble_bond_%d", slot);
+#if ENABLE_DEBUG_LOGS && DEBUG_NVS_OPERATIONS
   Serial.printf("[System] Saving BLE bonds for slot %d to '%s'...\n", slot + 1,
                 slot_ns);
+#endif
   copyNamespace("nimble_bond", slot_ns);
 }

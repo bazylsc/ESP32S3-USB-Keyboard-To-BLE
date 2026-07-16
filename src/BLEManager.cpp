@@ -7,11 +7,15 @@ BLEManager::BLEManager() : _bleCombo(nullptr) {}
 void BLEManager::begin(uint8_t slot, const char *deviceName) {
   setUniqueMac(slot);
 
+#if ENABLE_DEBUG_LOGS && DEBUG_BLE_STATUS
   Serial.printf("[BLE] Initializing slot %d: '%s'\n", slot + 1, deviceName);
+#endif
   _bleCombo = new BleCombo(deviceName, DEVICE_MANUFACTURER, BATTERY_LEVEL);
   _bleCombo->begin();
 
+#if ENABLE_DEBUG_LOGS && DEBUG_BLE_STATUS
   Serial.printf("[BLE] Advertising as '%s'\n", deviceName);
+#endif
 }
 
 bool BLEManager::isConnected() {
@@ -65,10 +69,14 @@ void BLEManager::setUniqueMac(uint8_t slot) {
 
   esp_err_t err = esp_base_mac_addr_set(mac);
   if (err != ESP_OK) {
+#if ENABLE_DEBUG_LOGS && DEBUG_BLE_STATUS
     Serial.printf("[BLE] Failed to set MAC address: %s\n",
                   esp_err_to_name(err));
+#endif
   } else {
+#if ENABLE_DEBUG_LOGS && DEBUG_BLE_STATUS
     Serial.printf("[BLE] Set MAC address to: %02X:%02X:%02X:%02X:%02X:%02X\n",
                   mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+#endif
   }
 }

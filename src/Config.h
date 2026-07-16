@@ -29,8 +29,66 @@
 /** @brief Key combo for device switching: Scroll Lock + number key */
 #define ENABLE_DEVICE_SWITCHING true
 
+/** @brief Enable periodic mouse movement after inactivity timeout. */
+#define ENABLE_IDLE_MOUSE_SIM true
+
+/** @brief Idle time before simulated mouse movement starts (seconds). */
+#define IDLE_MOUSE_SIM_INACTIVITY_SECONDS 10
+
+/** @brief Interval between simulated mouse movements (milliseconds). */
+#define IDLE_MOUSE_SIM_INTERVAL_MS 1000
+
+// ============================================================================
+// DEBUG LOGGING CONFIGURATION
+// ============================================================================
+
+/** @brief Master switch for all application debug logging. */
+#ifndef ENABLE_DEBUG_LOGS
+#define ENABLE_DEBUG_LOGS 1
+#endif
+
+/** @brief USB connect/disconnect/transfer event logs. */
+#ifndef DEBUG_USB_EVENTS
+#define DEBUG_USB_EVENTS 1
+#endif
+
+/** @brief BLE init/status logs. */
+#ifndef DEBUG_BLE_STATUS
+#define DEBUG_BLE_STATUS 1
+#endif
+
+/** @brief Slot switching and combo detection logs. */
+#ifndef DEBUG_DEVICE_SWITCHING
+#define DEBUG_DEVICE_SWITCHING 1
+#endif
+
+/** @brief Per-report keyboard logs (high frequency). */
+#ifndef DEBUG_KEYBOARD_REPORTS
+#define DEBUG_KEYBOARD_REPORTS 1
+#endif
+
+/** @brief Per-report mouse logs (very high frequency). */
+#ifndef DEBUG_MOUSE_REPORTS
+#define DEBUG_MOUSE_REPORTS 0
+#endif
+
+/** @brief NVS bond load/save logs. */
+#ifndef DEBUG_NVS_OPERATIONS
+#define DEBUG_NVS_OPERATIONS 0
+#endif
+
+/** @brief Optional keyboard USB->BLE path latency measurement logs. */
+#ifndef ENABLE_LATENCY_TRACKING
+#define ENABLE_LATENCY_TRACKING 0
+#endif
+
+/** @brief Log every Nth mouse report when DEBUG_MOUSE_REPORTS is enabled. */
+#ifndef MOUSE_REPORT_LOG_SAMPLING
+#define MOUSE_REPORT_LOG_SAMPLING 1
+#endif
+
 /**
- * @brief LED feedback pin (blinks to show current slot)
+ * @brief LED feedback pin (blinks to show current slot)      
  * Set to -1 to disable, or use your board's built-in LED pin
  */
 #define LED_FEEDBACK_PIN 2

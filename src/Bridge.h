@@ -37,6 +37,9 @@ private:
   static BLEManager _bleManager;
   static Preferences _preferences;
   static bool _wasConnected;
+  static unsigned long _lastActivityMs;
+  static unsigned long _lastAutoMoveMs;
+  static bool _autoMovePositive;
 
   /** @brief Callback for processing USB keyboard reports. */
   static void onKeyboardReport(const uint8_t *data, size_t length);
