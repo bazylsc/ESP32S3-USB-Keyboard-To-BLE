@@ -16,6 +16,9 @@
 #define DEVICE_NAME_1 "USB-BLE Dev 1"
 #define DEVICE_NAME_2 "USB-BLE Dev 2"
 #define DEVICE_NAME_3 "USB-BLE Dev 3"
+#define DEVICE_NAME_4 "USB-BLE Dev 4"
+#define DEVICE_NAME_5 "USB-BLE Dev 5"
+#define DEVICE_NAME_6 "USB-BLE Dev 6"
 
 /** @brief Manufacturer name reported over BLE */
 #define DEVICE_MANUFACTURER "ESP32-S3"
@@ -23,8 +26,8 @@
 /** @brief Battery level reported over BLE (0-100) */
 #define BATTERY_LEVEL 100
 
-/** @brief Number of available device slots (maximum 3 recommended) */
-#define NUM_DEVICE_SLOTS 3
+/** @brief Number of available device slots */
+#define NUM_DEVICE_SLOTS 6
 
 /** @brief Key combo for device switching: Scroll Lock + number key */
 #define ENABLE_DEVICE_SWITCHING true
@@ -33,10 +36,10 @@
 #define ENABLE_IDLE_MOUSE_SIM true
 
 /** @brief Idle time before simulated mouse movement starts (seconds). */
-#define IDLE_MOUSE_SIM_INACTIVITY_SECONDS 10
+#define IDLE_MOUSE_SIM_INACTIVITY_SECONDS 60
 
 /** @brief Interval between simulated mouse movements (milliseconds). */
-#define IDLE_MOUSE_SIM_INTERVAL_MS 1000
+#define IDLE_MOUSE_SIM_INTERVAL_MS 500
 
 // ============================================================================
 // DEBUG LOGGING CONFIGURATION

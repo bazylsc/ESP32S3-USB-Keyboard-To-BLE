@@ -17,26 +17,30 @@ Plug a USB keyboard into ESP32-S3's USB-C port and it becomes a Bluetooth keyboa
 ## Features
 
 - **Native USB Host** - Uses ESP32-S3's hardware USB-OTG (no software emulation)
-- **Multi-Device Support** - Switch between 3 paired devices with a key combo
+- **Multi-Device Support** - Switch between 6 paired devices with a key combo
 - **Low Latency** - Direct HID report forwarding
 - **Universal Compatibility** - Works with Windows, macOS, Linux, iOS, Android, Smart TVs
 
 ## Multi-Device Switching
 
-You can pair with up to **3 different devices** (e.g., PC, Laptop, Tablet) and switch between them using your keyboard.
+You can pair with up to **6 different devices** (e.g., PC, Laptop, Tablet) and switch between them using your keyboard.
 
 | Key Combo | Action | Device Name |
 |-----------|--------|-------------|
 | **Scroll Lock + 1** | Switch to Device 1 | `USB-BLE Dev 1` |
 | **Scroll Lock + 2** | Switch to Device 2 | `USB-BLE Dev 2` |
 | **Scroll Lock + 3** | Switch to Device 3 | `USB-BLE Dev 3` |
+| **Scroll Lock + 4** | Switch to Device 4 | `USB-BLE Dev 4` |
+| **Scroll Lock + 5** | Switch to Device 5 | `USB-BLE Dev 5` |
+| **Scroll Lock + 6** | Switch to Device 6 | `USB-BLE Dev 6` |
 
 **How it works:**
 1. Press `Scroll Lock + 1`. Pair "USB-BLE Dev 1" with your first computer.
 2. Press `Scroll Lock + 2`. The connection drops. Pair "USB-BLE Dev 2" with your second device.
-3. Switch back and forth instantly using the key combos!
-4. The active slot is **saved** and restored on reboot.
-5. The **LED** on GPIO 2 blinks to indicate the current slot (1, 2, or 3 blinks).
+3. Repeat with `Scroll Lock + 3` through `Scroll Lock + 6` for additional devices.
+4. Switch back and forth instantly using the key combos!
+5. The active slot is **saved** and restored on reboot.
+6. The **LED** on GPIO 2 blinks to indicate the current slot (1 to 6 blinks).
 
 ## USB Keyboard Power
 

@@ -29,8 +29,9 @@ void Bridge::begin() {
   NVSUtils::loadSlotBonds(_currentSlot);
 
   // 3. Init BLE
-  const char *deviceNames[NUM_DEVICE_SLOTS] = {DEVICE_NAME_1, DEVICE_NAME_2,
-                                               DEVICE_NAME_3};
+  const char *deviceNames[NUM_DEVICE_SLOTS] = {
+      DEVICE_NAME_1, DEVICE_NAME_2, DEVICE_NAME_3,
+      DEVICE_NAME_4, DEVICE_NAME_5, DEVICE_NAME_6};
   _bleManager.begin(_currentSlot, deviceNames[_currentSlot]);
 
   // 4. Init USB
@@ -210,7 +211,7 @@ bool Bridge::checkDeviceSwitchCombo(const uint8_t *keys) {
   for (int i = 0; i < 6; i++) {
     if (keys[i] == HID_KEY_SCROLL_LOCK)
       hasScrollLock = true;
-    if (keys[i] >= HID_KEY_1 && keys[i] <= HID_KEY_3) {
+    if (keys[i] >= HID_KEY_1 && keys[i] <= HID_KEY_6) {
       numberKey = keys[i] - HID_KEY_1 + 1;
     }
   }
